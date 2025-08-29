@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0f0f0f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+        
+        .image-container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            aspect-ratio: 16/9;
+            transition: transform 0.5s ease;
+        }
+        
+        .nan-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
+            transition: opacity 0.8s ease;
+        }
+        
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: rgba(255, 255, 255, 0.5);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        
+        .hover-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.5) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .image-container:hover .hover-effect {
+            opacity: 1;
+        }
+        
+        .image-container:hover {
+            transform: scale(1.01);
+        }
+        
+        @media (max-width: 768px) {
+            .image-container {
+                width: 95%;
+                max-height: 85vh;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .image-container {
+                width: 100%;
+                max-height: 80vh;
+                border-radius: 0;
+            }
+            
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <div class="loading"></div>
+        <img class="nan-image" src="NAN.jpg" alt="" onload="this.style.opacity='1'; document.querySelector('.loading').style.display='none';">
+        <div class="hover-effect"></div>
+    </div>
+
+    <script>
+        // 确保图片加载完成后隐藏加载动画
+        window.addEventListener('load', function() {
+            const img = document.querySelector('.nan-image');
+            const loading = document.querySelector('.loading');
+            
+            if (img.complete && img.naturalWidth !== 0) {
+                img.style.opacity = '1';
+                loading.style.display = 'none';
+            }
+        });
+        
+        // 处理可能的图片加载错误
+        document.querySelector('.nan-image').addEventListener('error', function() {
+            document.querySelector('.loading').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
